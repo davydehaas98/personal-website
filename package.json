@@ -37,7 +37,7 @@
     "@testing-library/user-event": "14.6.13",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "husky": "9.1.7",
     "jsdom": "31.0.0",
     "oxfmt": "0.78.0",
