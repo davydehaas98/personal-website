@@ -90,5 +90,8 @@ Then open http://localhost:8080.
   git, only once the checks have passed. **Run workflow** under Actions > Build does the same by hand.
   Versions are calendar versions `YYYY.M.N`: year, month (no leading zero) and the release number within that month,
   e.g. `2026.11.0`, `2026.11.1`, then `2026.12.0`. There is no `latest` or other moving tag: pin an exact version.
+  A commit that leaves the image as it was (a test or lint dependency, say) is not released.
+- **Renovate** (`renovate.json`) opens pull requests for dependency updates. Patch updates merge by themselves once
+  **Build** passes; minor and major updates wait for a review.
 - **Daily test** (`test.yaml`) runs `pnpm lighthouse` (every category must score at least 90), a ZAP baseline scan and a k6
   load test against the live site. Actions > Daily test > Run workflow starts it by hand.

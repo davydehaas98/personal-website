@@ -15,12 +15,14 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
 
@@ -60,7 +62,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -72,22 +74,54 @@ jobs:
           last="$(git tag --list "${month}.*" | sed "s/^${month}\.//" | grep -E '^[0-9]+$' | sort -n | tail -n 1)"
           version="${month}.$(( ${last:--1} + 1 ))"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "Releasing ${version}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Next version: ${version}" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Build and push to registry
+      - name: Log in to the registry
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$OWNER" --password-stdin
+
+      # Most dependency updates don't reach the image: release only when its packages, config, site or Dockerfile
+      # differ from the last release. Run workflow releases regardless.
+      - name: Compare with the last release
+        id: compare
+        env:
+          REPOSITORY: ghcr.io/${{ github.repository }}
+        run: |
+          contents() {
+            docker run --rm --entrypoint sh "$1" -c 'set -e
+              apk info -v | sort
+              cat /etc/nginx/conf.d/default.conf
+              find /usr/share/nginx/html -type f | sort | xargs sha256sum'
+          }
+          changed=true
+          last="$(git tag --list '[0-9]*' --sort=-v:refname | head -n 1)"
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ -n "$last" ] \
+              && git diff --quiet "$last" -- Dockerfile && docker pull --quiet "$REPOSITORY:$last"; then
+            docker build --tag candidate .
+            new="$(contents candidate)"
+            old="$(contents "$REPOSITORY:$last")"
+            if [ "$new" = "$old" ]; then
+              changed=false
+              echo "Same image as $last: nothing to release" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push to registry
+        if: steps.compare.outputs.changed == 'true'
+        env:
           IMAGE: ghcr.io/${{ github.repository }}:${{ steps.version.outputs.version }}
           SOURCE: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          echo "$TOKEN" | docker login ghcr.io --username "$OWNER" --password-stdin
           docker buildx create --use
           docker buildx build --platform linux/amd64,linux/arm64 --push --tag "$IMAGE" \
             --label "org.opencontainers.image.source=$SOURCE" .
 
       # Pushed with GITHUB_TOKEN, so the tag does not start another workflow run.
       - name: Tag the release in git
+        if: steps.compare.outputs.changed == 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |

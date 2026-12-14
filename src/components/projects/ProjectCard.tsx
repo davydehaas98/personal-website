@@ -11,9 +11,10 @@ import { Tooltip } from '../ui/Tooltip'
 const Stack = ({ names }: { names: LogoName[] }): React.JSX.Element => (
   <ul className="relative z-1 flex flex-wrap justify-center gap-2" aria-label="Built with">
     {names.map((name) => (
-      <li key={name} className="group/tooltip relative">
-        <Logo name={name} className="w-4.5" />
-        <Tooltip>{logos[name].title}</Tooltip>
+      <li key={name}>
+        <Tooltip label={logos[name].title}>
+          <Logo name={name} className="w-4.5" />
+        </Tooltip>
       </li>
     ))}
   </ul>

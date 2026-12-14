@@ -13,11 +13,12 @@ export const TechStack = (): React.JSX.Element => (
     </p>
     <ul className="mt-3 flex flex-wrap justify-center gap-3" aria-labelledby="stack-title">
       {stack.map(({ logo, name }) => (
-        <li key={logo} className="group/tooltip relative">
-          <Bubble className="relative size-11">
-            <Logo name={logoName(logo)} className="w-5.5" />
-          </Bubble>
-          <Tooltip>{name}</Tooltip>
+        <li key={logo}>
+          <Tooltip label={name}>
+            <Bubble className="relative size-11">
+              <Logo name={logoName(logo)} className="w-5.5" />
+            </Bubble>
+          </Tooltip>
         </li>
       ))}
     </ul>
