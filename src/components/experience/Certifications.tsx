@@ -11,7 +11,7 @@ import badges from './badges.json'
 // Badges grouped by issuer, newest first ("YYYY-MM" sorts as text). A badge earned again (a renewal) is shown once,
 // linking to the newest one; the group with the most recent badge comes first.
 const badgeGroups = (() => {
-  const newestFirst = [...badges].sort((a, b) => b.earned.localeCompare(a.earned))
+  const newestFirst = badges.toSorted((a, b) => b.earned.localeCompare(a.earned))
   const unique = newestFirst.filter(
     (badge, index) => newestFirst.findIndex((other) => other.name === badge.name) === index,
   )
@@ -32,17 +32,19 @@ const badgeImages = import.meta.glob<string>('../../assets/badges/*.webp', {
   import: 'default',
 })
 
+// Throws on a missing image, so a typo in badges.json stops the build (pre-rendering) instead of showing no image.
+export const badgeImage = (name: string): string => {
+  const url = badgeImages[`../../assets/badges/${name}.webp`]
+  if (!url) {
+    throw new Error(`No image for badge "${name}": add src/assets/badges/${name}.webp`)
+  }
+  return url
+}
+
 const BadgeLink = ({ badge }: { badge: Badge }): React.JSX.Element => (
   <ExternalLink className="group flex w-32.5 flex-col items-center gap-2.5 text-center md:w-37.5" href={badge.link}>
     <Bubble className="relative size-27">
-      <img
-        className="size-18"
-        src={badgeImages[`../../assets/badges/${badge.image}.webp`]}
-        alt=""
-        width={72}
-        height={72}
-        loading="lazy"
-      />
+      <img className="size-18" src={badgeImage(badge.image)} alt="" width={72} height={72} loading="lazy" />
     </Bubble>
     <strong className="text-sm leading-[1.35] group-hover:text-brand">{badge.name}</strong>
   </ExternalLink>

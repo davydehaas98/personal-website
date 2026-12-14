@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest"],
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest", "unicorn"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -23,7 +23,16 @@
         "allow": ["**/*.css"]
       }
     ],
-    "import/no-default-export": "error"
+    "import/no-default-export": "error",
+    "unicorn/filename-case": [
+      "error",
+      {
+        "cases": {
+          "kebabCase": true,
+          "pascalCase": true
+        }
+      }
+    ]
   },
   "ignorePatterns": ["build/**", "coverage/**"],
   "overrides": [

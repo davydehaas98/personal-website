@@ -7,6 +7,11 @@ import projects from './components/projects/projects.json'
 
 const texts = (elements: HTMLElement[]): (string | null)[] => elements.map((element) => element.textContent)
 
+const themeState = (): { theme?: string; stored: string | null } => ({
+  theme: document.documentElement.dataset.theme,
+  stored: window.localStorage.getItem('theme'),
+})
+
 describe('App', () => {
   afterEach(() => {
     window.localStorage.clear()
@@ -16,17 +21,13 @@ describe('App', () => {
 
   it('starts dark, switches between light and dark mode and remembers the choice', async () => {
     const user = userEvent.setup()
-    const state = (): { theme?: string; stored: string | null } => ({
-      theme: document.documentElement.dataset.theme,
-      stored: window.localStorage.getItem('theme'),
-    })
     render(<App />)
-    const start = state()
+    const start = themeState()
     await user.click(screen.getByRole('button', { name: 'Switch to light mode' }))
-    const light = state()
+    const light = themeState()
     await user.click(screen.getByRole('button', { name: 'Switch to dark mode' }))
 
-    expect({ start, light, dark: state() }).toEqual({
+    expect({ start, light, dark: themeState() }).toEqual({
       start: { theme: undefined, stored: null },
       light: { theme: 'light', stored: 'light' },
       dark: { theme: 'dark', stored: 'dark' },

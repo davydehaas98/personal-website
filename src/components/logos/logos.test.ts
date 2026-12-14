@@ -1,13 +1,5 @@
+import { errorOf } from '../../testing'
 import { invisibleOn, logoName } from './logos'
-
-const errorOf = (run: () => unknown): string | undefined => {
-  try {
-    run()
-    return undefined
-  } catch (error) {
-    return error instanceof Error ? error.message : String(error)
-  }
-}
 
 describe('logos', () => {
   it('accepts the logo names from logos.ts and stops on an unknown one', () => {
