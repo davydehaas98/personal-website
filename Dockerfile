@@ -1,6 +1,6 @@
 # The site is the same on every platform, so it's built once on the build machine; the arm64 image then only copies
 # files into nginx, nothing runs under emulation.
-FROM --platform=$BUILDPLATFORM node:26.13.0-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS build
+FROM --platform=$BUILDPLATFORM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 WORKDIR /app
 # No git hooks to install in here (Husky runs on pnpm install).
 ENV HUSKY=0
