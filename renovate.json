@@ -8,6 +8,12 @@
       "description": "Node in package.json (devEngines) and the Docker build image, in one PR.",
       "matchDepNames": ["node"],
       "groupName": "node"
+    },
+    {
+      "description": "Patches merge themselves once the Build check passes. Renovate does the merge, as main has no required checks for GitHub's auto-merge to wait for.",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "platformAutomerge": false
     }
   ]
 }
