@@ -3,11 +3,18 @@
   "baseBranchPatterns": ["main"],
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
+  "separateMultipleMinor": false,
   "packageRules": [
     {
       "description": "Node in package.json (devEngines) and the Docker build image, in one PR.",
       "matchDepNames": ["node"],
       "groupName": "node"
+    },
+    {
+      "description": "oxlint needs a matching oxlint-tsgolint (a peer dependency), so they update in one PR.",
+      "matchDepNames": ["oxlint", "oxlint-tsgolint"],
+      "groupName": "oxlint",
+      "separateMinorPatch": false
     },
     {
       "description": "Patches merge themselves once the Build check passes. Renovate does the merge, as main has no required checks for GitHub's auto-merge to wait for.",

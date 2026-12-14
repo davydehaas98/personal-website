@@ -61,7 +61,8 @@ The [`Dockerfile`](Dockerfile) builds the site on Node (alpine) and serves `buil
 - works with a read-only root filesystem: nginx's pid and temp paths are under `/tmp`, so only `/tmp` must be writable;
 - redirects the old page URLs (`/about`, `/projects`, `/contact`) to the matching section (`/#projects`, …),
   and answers unknown paths with the home page and a 404 status;
-- caches Vite's fingerprinted output in `/static/` for a year and revalidates everything else (`index.html`, images in `public/`).
+- caches Vite's fingerprinted output in `/static/` for a year and revalidates everything else (`index.html`, images in `public/`);
+- marks everything else `no-transform`, so Cloudflare doesn't inject its Web Analytics script, which the policy below blocks.
 
 Security headers are not set here: the cluster's gateway adds them, including a strict Content-Security-Policy
 (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'`).
@@ -82,8 +83,9 @@ Then open http://localhost:8080.
 
 ## CI/CD
 
-- **Build** (`build.yaml`) checks the formatting and runs lint, tests and the build on pull requests and pushes to `main`
-  (pushes that only change docs or `renovate.json` are skipped). On `main`, its **Release** job then pushes a
+- **Build** (`build.yaml`) checks the formatting, runs lint, tests and the build, and tests the container image (redirects,
+  404 and cache headers) on pull requests and pushes to `main` (pushes that only change docs or `renovate.json` are
+  skipped). On `main`, its **Release** job then pushes a
   multi-arch image (`linux/amd64`, `linux/arm64`) to `ghcr.io/davydehaas98/personal-website` and tags the commit in
   git, only once the checks have passed. **Run workflow** under Actions > Build does the same by hand.
   Versions are calendar versions `YYYY.M.N`: year, month (no leading zero) and the release number within that month,

@@ -6,17 +6,8 @@ export type Theme = 'light' | 'dark'
 const storageKey = 'theme'
 const listeners = new Set<() => void>()
 
-const getStoredTheme = (): Theme | null => {
-  try {
-    const value = window.localStorage.getItem(storageKey)
-    return value === 'light' || value === 'dark' ? value : null
-  } catch {
-    // Storage blocked (private mode): stay dark.
-    return null
-  }
-}
-
-const getTheme = (): Theme => getStoredTheme() ?? 'dark'
+// Read from the page rather than storage, so the toggle also works when storage is blocked.
+const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
 const subscribe = (onChange: () => void): (() => void) => {
   listeners.add(onChange)
