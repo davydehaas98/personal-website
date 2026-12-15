@@ -20,7 +20,7 @@
     "lint": "oxlint --type-aware --deny-warnings",
     "lint:fix": "oxlint --type-aware --fix",
     "format": "oxfmt",
-    "lighthouse": "lhci autorun --config=.github/lighthouserc.json",
+    "lighthouse": "pnpm dlx @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json",
     "prepare": "husky"
   },
   "dependencies": {
@@ -29,12 +29,11 @@
     "simple-icons": "16.37.0"
   },
   "devDependencies": {
-    "@lhci/cli": "0.16.1",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.15",
+    "@testing-library/user-event": "14.6.13",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",

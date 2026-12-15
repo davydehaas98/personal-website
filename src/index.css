@@ -4,6 +4,31 @@
 @custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
 @custom-variant dark (&:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *));
 
+/* Mobile first: narrow is a small phone. */
+@custom-variant narrow (@media (width < 22.5rem));
+
+/* For something inside a `group` that is hovered, focused or contains a focused link. */
+@custom-variant lifted {
+  @media (hover: hover) {
+    &:where(.group:hover *) {
+      @slot;
+    }
+  }
+
+  &:where(.group:focus-visible *, .group:has(a:focus-visible) *) {
+    @slot;
+  }
+}
+
+/* The small uppercase label above a list. */
+@utility eyebrow {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 @theme {
   /* Only these colours, as light-dark(light, dark), so classes like bg-surface follow the theme by themselves.
      Light green: accent for decoration, brand is a darker shade that stays readable as text. Dark mode is
@@ -40,6 +65,8 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* On the root, so theme.ts can read the page colour from it. */
+    background-color: var(--color-page);
     line-height: 1.6;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -51,7 +78,6 @@
   }
 
   body {
-    background-color: var(--color-page);
     color: var(--color-ink);
   }
 

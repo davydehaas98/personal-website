@@ -8,37 +8,30 @@ import { formatPeriod, parseYearMonth } from './dates'
 import experience from './experience.json'
 import { Timeline, TimelineItem } from './Timeline'
 
-// Replaced with the build month ("YYYY-MM") by Vite (define in vite.config.ts).
-declare const BUILD_MONTH: string
-
-// The current job's duration runs up to "now". The pre-rendered HTML uses the build month; React then switches
-// to the browser's current month right after hydrating, so the first render matches the HTML.
+// The current job's duration runs up to today, so it is not in the pre-rendered HTML: it appears in the browser.
 const subscribe = (): (() => void) => () => {}
-const currentMonth = (): string => new Date().toISOString().slice(0, 7)
-const buildMonth = (): string => BUILD_MONTH
+const currentMonth = (): string | undefined => new Date().toISOString().slice(0, 7)
+const noMonth = (): string | undefined => undefined
 
 export const Experience = (): React.JSX.Element => {
-  const now = parseYearMonth(useSyncExternalStore(subscribe, currentMonth, buildMonth))
+  const month = useSyncExternalStore(subscribe, currentMonth, noMonth)
+  const now = month ? parseYearMonth(month) : undefined
 
   return (
-    <Section id="experience" labelledBy="experience-title">
-      <SectionHeader id="experience-title" icon={<BriefcaseIcon />} title="Experience" />
+    <Section id="experience" icon={<BriefcaseIcon />} title="Experience">
       <Timeline>
-        {experience.work.map((job) => {
-          const { range, duration } = formatPeriod(job.start, job.end, now)
-          return (
-            <TimelineItem
-              key={`${job.role} ${job.start}`}
-              heading="h3"
-              title={job.role}
-              organisation={job.organisation}
-              link={job.link}
-              extra={job.type}
-              location={job.location}
-              when={[range, duration]}
-            />
-          )
-        })}
+        {experience.work.map((job) => (
+          <TimelineItem
+            key={`${job.role} ${job.start}`}
+            heading="h3"
+            title={job.role}
+            organisation={job.organisation}
+            link={job.link}
+            extra={job.type}
+            location={job.location}
+            when={formatPeriod(job.start, job.end, now)}
+          />
+        ))}
       </Timeline>
 
       <SectionHeader level={3} icon={<GraduationCapIcon />} title="Education" />
@@ -51,7 +44,7 @@ export const Experience = (): React.JSX.Element => {
             organisation={study.school}
             link={study.link}
             location={study.location}
-            when={[`${study.start} – ${study.end}`]}
+            when={{ range: `${study.start} – ${study.end}` }}
           />
         ))}
       </Timeline>

@@ -11,26 +11,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          cache: true
+        uses: pnpm/action-setup@v6.1.1
 
       # Three runs against the live site, judged on the median one (.github/lighthouserc.json), so one slow runner
       # doesn't fail the check. Uses the runner's Chrome.
       - name: Lighthouse check
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm lighthouse
+        run: pnpm lighthouse
 
       - name: Upload Lighthouse report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: lighthouse-report
           path: lighthouse-report
+
+  security-txt:
+    name: security.txt expiry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      # It's invalid once expired (RFC 9116), so this fails a month ahead as a reminder to move the date.
+      - name: Check the expiry date
+        run: |
+          expires="$(sed -n 's/^Expires: //p' public/.well-known/security.txt)"
+          if [ "$(date -d "$expires" +%s)" -le "$(date -d '+30 days' +%s)" ]; then
+            echo "::error::security.txt expires on ${expires}: move the date"
+            exit 1
+          fi
 
   zap-scan:
     name: ZAP scan
@@ -41,12 +53,13 @@ jobs:
       issues: write
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
       - name: ZAP scan
-        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           target: https://davydehaas.nl/
+          rules_file_name: .zap/rules.tsv
           cmd_options: -a
 
   k6-load-test:
@@ -57,16 +70,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
       - name: Set up k6
-        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
+        uses: grafana/setup-k6-action@v1.3.0
       - name: k6 load test
-        uses: grafana/run-k6-action@54385d2a25c222a08b4a3aec6b653b8fb370a1ed # v1.6.0
+        uses: grafana/run-k6-action@v1.6.0
         with:
           path: load-test.js
           flags: --out json=results.json
       - name: Upload k6 load test results
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: k6-results
           path: results.json

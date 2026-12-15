@@ -1,0 +1,7 @@
+{
+  "name": "Davy de Haas",
+  "role": "Software Engineer",
+  "employer": "iO",
+  "location": "Eindhoven, North Brabant, The Netherlands",
+  "about": "I build backend systems and the infrastructure they run on. At iO I work on software for clients such as Brussels Airport, Signify, Basispoort, Nationale Apotheek and Favorite Gifts, mostly with Java (Spring) and TypeScript (NestJS). At home I run a Kubernetes cluster on Talos Linux, which also hosts this website."
+}

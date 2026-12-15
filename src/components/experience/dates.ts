@@ -26,15 +26,17 @@ export const formatDuration = (start: YearMonth, end: YearMonth): string => {
   return parts.join(' ')
 }
 
+// A current job (no end) has no duration until `now` is known.
 export const formatPeriod = (
   start: string,
   end: string | undefined,
-  now: YearMonth,
-): { range: string; duration: string } => {
+  now?: YearMonth,
+): { range: string; duration?: string } => {
   const from = parseYearMonth(start)
-  const to = end ? parseYearMonth(end) : now
+  const finish = end ? parseYearMonth(end) : undefined
+  const to = finish ?? now
   return {
-    range: `${formatYearMonth(from)} – ${end ? formatYearMonth(to) : 'Present'}`,
-    duration: formatDuration(from, to),
+    range: `${formatYearMonth(from)} – ${finish ? formatYearMonth(finish) : 'Present'}`,
+    duration: to && formatDuration(from, to),
   }
 }

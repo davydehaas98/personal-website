@@ -1,14 +1,13 @@
 import React from 'react'
 
 import { Logo } from '../logos/Logo'
-import { logoName } from '../logos/logos'
 import { Bubble } from '../ui/Bubble'
 import { Tooltip } from '../ui/Tooltip'
-import stack from './stack.json'
+import { stack } from './stack'
 
 export const TechStack = (): React.JSX.Element => (
   <div className="mt-6">
-    <p id="stack-title" className="text-[0.8125rem] font-semibold tracking-[0.04em] text-muted uppercase">
+    <p id="stack-title" className="eyebrow">
       Tech stack
     </p>
     <ul className="mt-3 flex flex-wrap justify-center gap-3" aria-labelledby="stack-title">
@@ -16,7 +15,7 @@ export const TechStack = (): React.JSX.Element => (
         <li key={logo}>
           <Tooltip label={name}>
             <Bubble className="relative size-11">
-              <Logo name={logoName(logo)} className="w-5.5" />
+              <Logo name={logo} className="w-5.5" />
             </Bubble>
           </Tooltip>
         </li>

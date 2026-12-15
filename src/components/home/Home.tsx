@@ -2,6 +2,7 @@ import React from 'react'
 
 import photo from '../../assets/me.webp'
 import { MapPinIcon } from '../icons/Icons'
+import profile from './profile.json'
 import { TechStack } from './TechStack'
 
 export const Home = (): React.JSX.Element => {
@@ -13,22 +14,18 @@ export const Home = (): React.JSX.Element => {
       <img
         className="size-42 flex-none rounded-full border-4 border-accent object-cover"
         src={photo}
-        alt="Davy de Haas"
+        alt={profile.name}
         width={168}
         height={168}
       />
       <div>
-        <h1 className="mb-1 text-[clamp(2rem,5vw,2.75rem)]">Davy de Haas</h1>
-        <p className="font-semibold">Software Engineer at iO</p>
+        <h1 className="mb-1 text-[clamp(2rem,5vw,2.75rem)]">{profile.name}</h1>
+        <p className="font-semibold">{`${profile.role} at ${profile.employer}`}</p>
         <p className="mt-1 mb-3 flex items-center justify-center gap-1.5 text-muted">
           <MapPinIcon className="w-4" />
-          Eindhoven, North Brabant, The Netherlands
+          {profile.location}
         </p>
-        <p className="mx-auto max-w-[70ch] text-balance text-muted">
-          I build backend systems and the infrastructure they run on. At iO I work on software for clients such as
-          Brussels Airport, Signify, Basispoort, Nationale Apotheek and Favorite Gifts, mostly with Java (Spring) and
-          TypeScript (NestJS). At home I run a Kubernetes cluster on Talos Linux, which also hosts this website.
-        </p>
+        <p className="mx-auto max-w-[70ch] text-balance text-muted">{profile.about}</p>
         <TechStack />
       </div>
     </section>

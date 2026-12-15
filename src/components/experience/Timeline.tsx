@@ -16,7 +16,7 @@ type TimelineItemProps = {
   link: string
   extra?: string
   location?: string
-  when: [range: string, duration?: string]
+  when: { range: string; duration?: string }
 }
 
 export const TimelineItem = ({
@@ -40,8 +40,8 @@ export const TimelineItem = ({
       {location && <p className="mt-0.5 text-sm text-muted">{location}</p>}
     </div>
     <p className="mt-0.5 flex flex-wrap gap-x-1.5 text-sm text-muted md:col-start-1 md:row-start-1 md:mt-0 md:flex-col md:text-right">
-      <span className="font-semibold text-ink">{when[0]}</span>
-      {when[1] && <span className="before:content-['·_'] md:before:content-none">{when[1]}</span>}
+      <span className="font-semibold text-ink">{when.range}</span>
+      {when.duration && <span className="before:content-['·_'] md:before:content-none">{when.duration}</span>}
     </p>
   </li>
 )

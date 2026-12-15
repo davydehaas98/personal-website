@@ -1,0 +1,6 @@
+10015	IGNORE	(The page is no-cache on purpose, so a new release shows up at once)
+10049	IGNORE	(Informational: which files can be cached; the static files are meant to be)
+10050	IGNORE	(Informational: the static files come from a cache, as intended)
+10094	IGNORE	(Base64 look-alikes in binary files and hashed file names)
+90005	IGNORE	(Sec-Fetch-* headers are sent by browsers, not set by the server)
+110009	IGNORE	(The URLs in sitemap.xml, not paths on the server)

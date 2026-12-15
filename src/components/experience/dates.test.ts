@@ -23,9 +23,11 @@ describe('experience dates', () => {
     expect({
       finished: formatPeriod('2019-02', '2019-07', now),
       current: formatPeriod('2022-01', undefined, now),
+      currentWithoutNow: formatPeriod('2022-01', undefined),
     }).toEqual({
       finished: { range: 'Feb 2019 – Jul 2019', duration: '6 mos' },
       current: { range: 'Jan 2022 – Present', duration: '4 yrs 11 mos' },
+      currentWithoutNow: { range: 'Jan 2022 – Present', duration: undefined },
     })
   })
 })

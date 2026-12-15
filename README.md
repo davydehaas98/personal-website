@@ -7,18 +7,18 @@ without JavaScript.
 
 To change the content:
 
-- intro text: [`src/components/home/Home.tsx`](src/components/home/Home.tsx), with the photo in `src/assets/me.webp`, and the
-  tech stack under it:
-  [`src/components/home/stack.json`](src/components/home/stack.json) (a logo from `logos.ts` and the name to show)
+- name, role, location and intro text: [`src/components/home/profile.json`](src/components/home/profile.json), with the photo in
+  `src/assets/me.webp`; the tech stack under it: [`src/components/home/stack.ts`](src/components/home/stack.ts) (a logo name
+  and the name to show). `index.html` and `manifest.json` repeat the name; a test fails when they differ
 - experience and education: [`src/components/experience/experience.json`](src/components/experience/experience.json),
   newest first, dates as `YYYY-MM` (leave `end` out for the current job; durations are worked out like LinkedIn's)
-- certifications: [`src/components/experience/badges.json`](src/components/experience/badges.json), with the badge
-  images in `src/assets/badges/` as WebP, named in `image` (copied from Credly, as the CSP only allows images from the site itself)
+- certifications: [`src/components/experience/badges.ts`](src/components/experience/badges.ts), with the badge images in
+  `src/assets/badges/` as WebP, imported there (copied from Credly, as the CSP only allows images from the site itself)
 - link previews (LinkedIn, Slack, …): the `og:` tags in [`index.html`](index.html) and the image
   [`public/og-image.jpg`](public/og-image.jpg) (1200×630); update both when the role or photo changes
-- projects: [`src/components/projects/projects.json`](src/components/projects/projects.json) (name, `owner/repo`, description,
-  logos); a logo name must exist in [`logos.ts`](src/components/logos/logos.ts), which imports it from
-  [Simple Icons](https://simpleicons.org)
+- projects: [`src/components/projects/project-list.ts`](src/components/projects/project-list.ts) (name, `owner/repo`,
+  description, logos); a logo name must exist in [`logos.ts`](src/components/logos/logos.ts), which imports it from
+  [Simple Icons](https://simpleicons.org) (TypeScript checks the names; AWS and LinkedIn are in `custom.ts`)
 - colours (light and dark), font and breakpoints: the `@theme` in [`src/index.css`](src/index.css); shared pieces
   (section, pill link, bubble) are in [`src/components/ui/`](src/components/ui)
 - contact links: [`src/components/contact/Contact.tsx`](src/components/contact/Contact.tsx)
@@ -28,7 +28,7 @@ To change the content:
 - Node.js: pnpm downloads and uses the version in `devEngines` in [`package.json`](package.json) (current LTS) by
   itself, so no `nvm` is needed. The Dockerfile's base image has the same version.
 - [pnpm](https://pnpm.io), version in `packageManager` in [`package.json`](package.json):
-  `npm install --global pnpm@<that version>`. It refuses packages published less than a day ago (`minimumReleaseAge`).
+  `npm install --global pnpm@<that version>`. It refuses packages published less than 7 days ago (`minimumReleaseAge` in [`pnpm-workspace.yaml`](pnpm-workspace.yaml)).
 - Docker or Podman, only for building the container image.
 
 ## Scripts
@@ -83,15 +83,16 @@ Then open http://localhost:8080.
 
 ## CI/CD
 
-- **Build** (`build.yaml`) checks the formatting, runs lint, tests and the build, and tests the container image (redirects,
-  404 and cache headers) on pull requests and pushes to `main` (pushes that only change docs or `renovate.json` are
+- **Build** (`build.yaml`) checks the formatting, runs lint, tests and the build, and tests the container image
+  ([`scripts/test-image.sh`](scripts/test-image.sh): redirects, 404 and cache headers) on pull requests and pushes to `main` (pushes that only change docs or `renovate.json` are
   skipped). On `main`, its **Release** job then pushes a
   multi-arch image (`linux/amd64`, `linux/arm64`) to `ghcr.io/davydehaas98/personal-website` and tags the commit in
   git, only once the checks have passed. **Run workflow** under Actions > Build does the same by hand.
   Versions are calendar versions `YYYY.M.N`: year, month (no leading zero) and the release number within that month,
   e.g. `2026.11.0`, `2026.11.1`, then `2026.12.0`. There is no `latest` or other moving tag: pin an exact version.
-  A commit that leaves the image as it was (a test or lint dependency, say) is not released.
-- **Renovate** (`renovate.json`) opens pull requests for dependency updates. Patch updates merge by themselves once
-  **Build** passes; minor and major updates wait for a review.
-- **Daily test** (`test.yaml`) runs `pnpm lighthouse` (every category must score at least 90), a ZAP baseline scan and a k6
-  load test against the live site. Actions > Daily test > Run workflow starts it by hand.
+- **Renovate** (`renovate.json`) opens pull requests for dependency updates. Patch updates and minor
+  updates of dev dependencies merge by themselves once **Build** passes; other minor and major updates, and GitHub
+  Actions updates, wait for a review.
+- **Daily test** (`test.yaml`) runs `pnpm lighthouse` (every category must score at least 90), a ZAP baseline scan
+  (`.zap/rules.tsv` lists the findings it ignores) and a k6 load test against the live site. It also fails a month
+  before `security.txt` expires. Actions > Daily test > Run workflow starts it by hand.

@@ -19,8 +19,11 @@ const subscribe = (onChange: () => void): (() => void) => {
 export const toggleTheme = (): void => {
   const next: Theme = getTheme() === 'dark' ? 'light' : 'dark'
   document.documentElement.dataset.theme = next
-  // Toolbar colour on phones: --color-page in index.css.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#ffffff' : '#0a0a0b')
+  // Toolbar colour on phones: the page colour, --color-page in index.css (empty without CSS, as in tests).
+  const page = getComputedStyle(document.documentElement).backgroundColor
+  if (page) {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', page)
+  }
   try {
     window.localStorage.setItem(storageKey, next)
   } catch {

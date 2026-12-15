@@ -4,10 +4,6 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  define: {
-    BUILD_YEAR: JSON.stringify(new Date().getFullYear()),
-    BUILD_MONTH: JSON.stringify(new Date().toISOString().slice(0, 7)),
-  },
   build: {
     outDir: 'build',
     // Fingerprinted JS/CSS go to /static/ (cached forever by nginx); public/assets/ keeps the unhashed images.
@@ -19,5 +15,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['@testing-library/jest-dom/vitest'],
+    // The tests that read index.css as text (?raw).
+    css: { include: [/\.css\?raw$/] },
   },
 })

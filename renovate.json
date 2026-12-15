@@ -1,26 +1,41 @@
 {
-  "extends": ["github>davydehaas98/renovate-config", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
+  "extends": ["github>davydehaas98/renovate-config"],
   "baseBranchPatterns": ["main"],
-  "minimumReleaseAge": "1 day",
-  "internalChecksFilter": "strict",
+  "minimumReleaseAge": "7 days",
   "separateMultipleMinor": false,
+  "platformAutomerge": false,
   "packageRules": [
     {
-      "description": "Node in package.json (devEngines) and the Docker build image, in one PR.",
+      "description": "One PR for package.json (devEngines) and the Dockerfile.",
       "matchDepNames": ["node"],
       "groupName": "node"
     },
     {
-      "description": "oxlint needs a matching oxlint-tsgolint (a peer dependency), so they update in one PR.",
+      "description": "oxlint needs a matching oxlint-tsgolint.",
       "matchDepNames": ["oxlint", "oxlint-tsgolint"],
       "groupName": "oxlint",
       "separateMinorPatch": false
     },
     {
-      "description": "Patches merge themselves once the Build check passes. Renovate does the merge, as main has no required checks for GitHub's auto-merge to wait for.",
+      "description": "Build checks these, image included. Actions are left out: the release job can push packages.",
+      "matchManagers": ["!github-actions"],
       "matchUpdateTypes": ["patch"],
-      "automerge": true,
-      "platformAutomerge": false
+      "automerge": true
+    },
+    {
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": true
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "@lhci/cli runs through pnpm dlx in package.json.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^package\\.json$/"],
+      "matchStrings": ["@lhci/cli@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "@lhci/cli",
+      "datasourceTemplate": "npm"
     }
   ]
 }
