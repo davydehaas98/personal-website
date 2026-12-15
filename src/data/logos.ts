@@ -21,7 +21,7 @@ import {
   siTypescript,
 } from 'simple-icons'
 
-import { aws, linkedin } from './custom'
+import { aws, linkedin } from './custom-logos'
 
 // Only the icons imported here end up in the bundle, not all of Simple Icons.
 export const logos = {

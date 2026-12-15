@@ -1,8 +1,8 @@
 import React from 'react'
 
 import photo from '../../assets/me.webp'
+import profile from '../../data/profile.json'
 import { MapPinIcon } from '../icons/Icons'
-import profile from './profile.json'
 import { TechStack } from './TechStack'
 
 export const Home = (): React.JSX.Element => {

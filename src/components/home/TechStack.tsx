@@ -1,9 +1,9 @@
 import React from 'react'
 
+import { stack } from '../../data/stack'
 import { Logo } from '../logos/Logo'
 import { Bubble } from '../ui/Bubble'
 import { Tooltip } from '../ui/Tooltip'
-import { stack } from './stack'
 
 export const TechStack = (): React.JSX.Element => (
   <div className="mt-6">

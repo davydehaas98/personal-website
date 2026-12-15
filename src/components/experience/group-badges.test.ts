@@ -1,4 +1,5 @@
-import { groupBadges, type Badge } from './badges'
+import type { Badge } from '../../data/badges'
+import { groupBadges } from './group-badges'
 
 const badge = (name: string, issuer: string, earned: string): Badge => ({
   name,

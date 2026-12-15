@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 
+import experience from '../../data/experience.json'
 import { texts } from '../../testing'
 import { formatPeriod, parseYearMonth } from './dates'
 import { Experience } from './Experience'
-import experience from './experience.json'
 
 describe('Experience', () => {
   afterEach(() => {

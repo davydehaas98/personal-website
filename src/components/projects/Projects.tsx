@@ -1,8 +1,8 @@
 import React from 'react'
 
+import { projects } from '../../data/projects'
 import { CodeIcon } from '../icons/Icons'
 import { Section } from '../ui/Section'
-import { projects } from './project-list'
 import { ProjectCard } from './ProjectCard'
 
 export const Projects = (): React.JSX.Element => (

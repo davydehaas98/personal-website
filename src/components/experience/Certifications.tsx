@@ -1,12 +1,13 @@
 import React from 'react'
 import { siCredly } from 'simple-icons'
 
+import { badges, type Badge } from '../../data/badges'
 import { ArrowUpRightIcon, AwardIcon, BrandIcon } from '../icons/Icons'
 import { SectionHeader } from '../section-header/SectionHeader'
 import { Bubble } from '../ui/Bubble'
 import { ExternalLink } from '../ui/ExternalLink'
 import { Pill } from '../ui/Pill'
-import { badges, groupBadges, type Badge } from './badges'
+import { groupBadges } from './group-badges'
 
 const badgeGroups = groupBadges(badges)
 

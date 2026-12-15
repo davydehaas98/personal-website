@@ -1,4 +1,4 @@
-// Dates in experience.json are "YYYY-MM". Formatting is done by hand (not Intl) so the pre-rendered HTML and the
+// Dates in src/data/experience.json are "YYYY-MM". Formatting is done by hand (not Intl) so the pre-rendered HTML and the
 // browser always produce the same text.
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

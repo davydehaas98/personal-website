@@ -1,6 +1,6 @@
 import React from 'react'
 
-import profile from '../home/profile.json'
+import profile from '../../data/profile.json'
 
 export const Footer = (): React.JSX.Element => {
   return (

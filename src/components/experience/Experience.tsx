@@ -1,11 +1,11 @@
 import React, { useSyncExternalStore } from 'react'
 
+import experience from '../../data/experience.json'
 import { BriefcaseIcon, GraduationCapIcon } from '../icons/Icons'
 import { SectionHeader } from '../section-header/SectionHeader'
 import { Section } from '../ui/Section'
 import { Certifications } from './Certifications'
 import { formatPeriod, parseYearMonth } from './dates'
-import experience from './experience.json'
 import { Timeline, TimelineItem } from './Timeline'
 
 // The current job's duration runs up to today, so it is not in the pre-rendered HTML: it appears in the browser.

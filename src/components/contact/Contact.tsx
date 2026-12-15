@@ -1,7 +1,7 @@
 import React from 'react'
 
+import { logos } from '../../data/logos'
 import { BrandIcon, MailIcon } from '../icons/Icons'
-import { logos } from '../logos/logos'
 import { Pill } from '../ui/Pill'
 import { Section } from '../ui/Section'
 

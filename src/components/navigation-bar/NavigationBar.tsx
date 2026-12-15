@@ -1,6 +1,6 @@
 import React from 'react'
 
-import profile from '../home/profile.json'
+import profile from '../../data/profile.json'
 import { ThemeToggle } from './ThemeToggle'
 
 const sections = [

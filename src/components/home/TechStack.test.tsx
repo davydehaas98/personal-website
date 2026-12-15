@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 
+import { stack } from '../../data/stack'
 import { texts } from '../../testing'
-import { stack } from './stack'
 import { TechStack } from './TechStack'
 
 describe('TechStack', () => {

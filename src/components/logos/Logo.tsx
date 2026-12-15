@@ -1,8 +1,8 @@
 import React from 'react'
 
+import { logos, type LogoName } from '../../data/logos'
 import { BrandIcon } from '../icons/Icons'
 import { invisibleOn } from './contrast'
-import { logos, type LogoName } from './logos'
 
 export const Logo = ({ name, className }: { name: LogoName; className: string }): React.JSX.Element => (
   <BrandIcon

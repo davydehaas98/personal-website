@@ -5,20 +5,23 @@ GitHub projects and contact links. Built with React and [Vite](https://vite.dev)
 pre-rendered to static HTML at build time ([`scripts/prerender.js`](scripts/prerender.js)), so the content is there
 without JavaScript.
 
-To change the content:
+To change the content, edit the files in [`src/data/`](src/data):
 
-- name, role, location and intro text: [`src/components/home/profile.json`](src/components/home/profile.json), with the photo in
-  `src/assets/me.webp`; the tech stack under it: [`src/components/home/stack.ts`](src/components/home/stack.ts) (a logo name
-  and the name to show). `index.html` and `manifest.json` repeat the name; a test fails when they differ
-- experience and education: [`src/components/experience/experience.json`](src/components/experience/experience.json),
-  newest first, dates as `YYYY-MM` (leave `end` out for the current job; durations are worked out like LinkedIn's)
-- certifications: [`src/components/experience/badges.ts`](src/components/experience/badges.ts), with the badge images in
-  `src/assets/badges/` as WebP, imported there (copied from Credly, as the CSP only allows images from the site itself)
+- [`profile.json`](src/data/profile.json): name, role, location and intro text (the photo is `src/assets/me.webp`).
+  `index.html` and `manifest.json` repeat the name; a test fails when they differ
+- [`stack.ts`](src/data/stack.ts): the tech stack under the intro (a logo name and the name to show)
+- [`experience.json`](src/data/experience.json): experience and education, newest first, dates as `YYYY-MM` (leave
+  `end` out for the current job; durations are worked out like LinkedIn's)
+- [`badges.ts`](src/data/badges.ts): certifications, with the badge images in `src/assets/badges/` as WebP, imported
+  there (copied from Credly, as the CSP only allows images from the site itself)
+- [`projects.ts`](src/data/projects.ts): name, `owner/repo`, description and logos
+- [`logos.ts`](src/data/logos.ts): the logos the stack and projects can use, imported from
+  [Simple Icons](https://simpleicons.org) (TypeScript checks the names; AWS and LinkedIn are in `custom-logos.ts`)
+
+Elsewhere:
+
 - link previews (LinkedIn, Slack, …): the `og:` tags in [`index.html`](index.html) and the image
   [`public/og-image.jpg`](public/og-image.jpg) (1200×630); update both when the role or photo changes
-- projects: [`src/components/projects/project-list.ts`](src/components/projects/project-list.ts) (name, `owner/repo`,
-  description, logos); a logo name must exist in [`logos.ts`](src/components/logos/logos.ts), which imports it from
-  [Simple Icons](https://simpleicons.org) (TypeScript checks the names; AWS and LinkedIn are in `custom.ts`)
 - colours (light and dark), font and breakpoints: the `@theme` in [`src/index.css`](src/index.css); shared pieces
   (section, pill link, bubble) are in [`src/components/ui/`](src/components/ui)
 - contact links: [`src/components/contact/Contact.tsx`](src/components/contact/Contact.tsx)

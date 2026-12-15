@@ -1,7 +1,7 @@
 import html from '../index.html?raw'
 import manifest from '../public/manifest.json'
 import themeScript from '../public/theme.js?raw'
-import profile from './components/home/profile.json'
+import profile from './data/profile.json'
 
 import css from './index.css?raw'
 

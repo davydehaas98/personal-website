@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 
+import { logos } from '../../data/logos'
+import { projects } from '../../data/projects'
 import { texts } from '../../testing'
-import { logos } from '../logos/logos'
-import { projects } from './project-list'
 import { Projects } from './Projects'
 
 describe('Projects', () => {

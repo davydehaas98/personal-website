@@ -1,4 +1,4 @@
-import type { LogoName } from '../logos/logos'
+import type { LogoName } from './logos'
 
 export type Project = {
   name: string

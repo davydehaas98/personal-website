@@ -1,4 +1,4 @@
-import type { LogoName } from '../logos/logos'
+import type { LogoName } from './logos'
 
 export const stack: { logo: LogoName; name: string }[] = [
   { logo: 'openjdk', name: 'Java' },

@@ -1,12 +1,12 @@
 import React, { useId } from 'react'
 
+import { logos, type LogoName } from '../../data/logos'
+import type { Project } from '../../data/projects'
 import { ArrowUpRightIcon } from '../icons/Icons'
 import { Logo } from '../logos/Logo'
-import { logos, type LogoName } from '../logos/logos'
 import { Bubble } from '../ui/Bubble'
 import { ExternalLink } from '../ui/ExternalLink'
 import { Tooltip } from '../ui/Tooltip'
-import type { Project } from './project-list'
 
 // Above the card's link overlay, so the tooltips still show on hover.
 const Stack = ({ names }: { names: LogoName[] }): React.JSX.Element => (
