@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 
+import profile from '../../data/profile.json'
 import { texts } from '../../testing'
 import { Home } from './Home'
 
@@ -14,13 +15,13 @@ describe('Home', () => {
       name: screen.getByRole('heading', { level: 1 }).textContent,
       role,
       location,
-      hasAbout: (about?.length ?? 0) > 100,
+      about,
       stackTitle,
     }).toEqual({
-      name: 'Davy de Haas',
-      role: 'Software Engineer at iO',
-      location: 'Eindhoven, North Brabant, The Netherlands',
-      hasAbout: true,
+      name: profile.name,
+      role: `${profile.role} at ${profile.employer}`,
+      location: profile.location,
+      about: profile.about,
       stackTitle: 'Tech stack',
     })
   })

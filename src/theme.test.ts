@@ -13,6 +13,16 @@ describe('theme', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     delete document.documentElement.dataset.theme
+    document.documentElement.style.backgroundColor = ''
+    document.head.innerHTML = ''
+  })
+
+  it('sets the toolbar colour of a phone to the page colour', () => {
+    document.head.innerHTML = '<meta name="theme-color" content="#000000">'
+    document.documentElement.style.backgroundColor = 'rgb(255, 255, 255)'
+    toggleTheme()
+
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('rgb(255, 255, 255)')
   })
 
   it('switches back and forth when storage is blocked', () => {

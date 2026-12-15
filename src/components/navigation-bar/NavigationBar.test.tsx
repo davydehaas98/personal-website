@@ -9,6 +9,18 @@ const menuState = (): { label: string | null; expanded: string | null } => {
 }
 
 describe('NavigationBar', () => {
+  it('highlights a section as soon as it is pressed', async () => {
+    const user = userEvent.setup()
+    render(<NavigationBar />)
+    const before = screen.queryAllByRole('link', { current: 'location' })
+    await user.click(screen.getByRole('link', { name: 'Contact' }))
+
+    expect({
+      before: before.length,
+      after: screen.getAllByRole('link', { current: 'location' }).map((link) => link.textContent),
+    }).toEqual({ before: 0, after: ['Contact'] })
+  })
+
   it('opens the menu, and closes it with Escape or by choosing a section', async () => {
     const user = userEvent.setup()
     render(<NavigationBar />)

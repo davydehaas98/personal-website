@@ -10,9 +10,10 @@ test('on a phone the menu opens, and choosing a section closes it and goes there
   await menu.click()
   const opened = await menu.getAttribute('aria-expanded')
   await page.getByRole('link', { name: 'Projects' }).click()
-  await expect(menu).toHaveAttribute('aria-expanded', 'false')
 
-  expect({ opened, hash: new URL(page.url()).hash }).toEqual({ opened: 'true', hash: '#projects' })
+  await expect
+    .poll(async () => ({ opened, closed: await menu.getAttribute('aria-expanded'), hash: new URL(page.url()).hash }))
+    .toEqual({ opened: 'true', closed: 'false', hash: '#projects' })
 })
 
 test('pressing a section in the bar highlights it', async ({ page }) => {
