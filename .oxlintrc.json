@@ -34,7 +34,7 @@
       }
     ]
   },
-  "ignorePatterns": ["build/**", "coverage/**"],
+  "ignorePatterns": ["build/**", "coverage/**", "test-results/**", "playwright-report/**"],
   "overrides": [
     {
       "files": ["**/*.test.{ts,tsx}"],
@@ -43,7 +43,7 @@
       }
     },
     {
-      "files": ["vite.config.ts", "load-test.js"],
+      "files": ["vite.config.ts", "playwright.config.ts", "load-test.js"],
       "rules": {
         "import/no-default-export": "off"
       }

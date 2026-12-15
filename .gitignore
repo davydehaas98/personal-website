@@ -15,6 +15,10 @@ coverage/
 Thumbs.db
 build-ssr/
 
+# Playwright
+test-results/
+playwright-report/
+
 # Lighthouse CI (pnpm lighthouse)
 .lighthouseci/
 lighthouse-report/

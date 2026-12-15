@@ -36,22 +36,24 @@ Elsewhere:
 
 ## Scripts
 
-| Command           | What it does                                                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`    | Install dependencies.                                                                                                         |
-| `pnpm dev`        | Start the Vite dev server with hot reload on http://localhost:5173.                                                           |
-| `pnpm build`      | Build the static site into `build/` and pre-render its HTML (no type check: `pnpm check` does that).                          |
-| `pnpm preview`    | Serve the production build from `build/` locally.                                                                             |
-| `pnpm test`       | Run the tests once with Vitest (jsdom).                                                                                       |
-| `pnpm test:watch` | Run Vitest in watch mode.                                                                                                     |
-| `pnpm check`      | Check formatting, lint (type-aware; warnings fail too) and types. The pre-commit hook and CI run it.                          |
-| `pnpm lint`       | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter) (`.oxlintrc.json`), including type-aware rules; warnings fail too. |
-| `pnpm lint:fix`   | Lint and apply safe fixes.                                                                                                    |
-| `pnpm format`     | Format and sort imports with [oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`).                            |
-| `pnpm lighthouse` | Run Lighthouse CI 3 times against the live site (`.github/lighthouserc.json`); needs Chrome, or its path in `CHROME_PATH`.    |
+| Command              | What it does                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`       | Install dependencies.                                                                                                                 |
+| `pnpm dev`           | Start the Vite dev server with hot reload on http://localhost:5173.                                                                   |
+| `pnpm build`         | Build the static site into `build/` and pre-render its HTML (no type check: `pnpm check` does that).                                  |
+| `pnpm preview`       | Serve the production build from `build/` locally.                                                                                     |
+| `pnpm test`          | Run the tests once with Vitest (jsdom).                                                                                               |
+| `pnpm test:coverage` | Run the tests once and print a coverage table (also written as HTML to `coverage/`).                                                  |
+| `pnpm test:watch`    | Run Vitest in watch mode.                                                                                                             |
+| `pnpm e2e`           | Run the browser tests (Playwright) against the built site, so run `pnpm build` first. They use the Edge or Chrome you have installed. |
+| `pnpm check`         | Check formatting, lint (type-aware; warnings fail too) and types. The pre-commit hook and CI run it.                                  |
+| `pnpm lint`          | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter) (`.oxlintrc.json`), including type-aware rules; warnings fail too.         |
+| `pnpm lint:fix`      | Lint and apply safe fixes.                                                                                                            |
+| `pnpm format`        | Format and sort imports with [oxfmt](https://oxc.rs/docs/guide/usage/formatter) (`.oxfmtrc.json`).                                    |
+| `pnpm lighthouse`    | Run Lighthouse CI 3 times against the live site (`.github/lighthouserc.json`); needs Chrome, or its path in `CHROME_PATH`.            |
 
 Before each commit, a [Husky](https://typicode.github.io/husky) hook ([`.husky/pre-commit`](.husky/pre-commit)) runs
-`pnpm check` (about 1.5 s); `pnpm install` sets it up. Tests and the build run in CI.
+`pnpm check` (about 1.5 s); `pnpm install` sets it up. Tests, the build and the browser tests run in CI.
 
 Static files that are copied as-is (images, `manifest.json`, `robots.txt`, `.well-known/`) live in `public/`.
 

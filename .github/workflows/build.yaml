@@ -28,8 +28,25 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm test
+      - run: pnpm test:coverage
       - run: pnpm build
+      - run: pnpm e2e
+
+      - name: Upload the coverage report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 14
+
+      - name: Upload the browser test report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
 
       - name: Test the image
         run: bash scripts/test-image.sh
