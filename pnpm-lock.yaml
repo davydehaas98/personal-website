@@ -223,8 +223,8 @@ importers:
         specifier: 6.3.1
         version: 6.3.1(vite@8.3.7(@types/node@26.6.6)(jiti@2.7.0))
       axe-core:
-        specifier: 4.14.0
-        version: 4.14.0
+        specifier: 4.14.1
+        version: 4.14.1
       husky:
         specifier: 9.1.7
         version: 9.1.7
@@ -1270,6 +1270,10 @@ packages:
 
   axe-core@4.14.0:
     resolution: {integrity: sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==}
+    engines: {node: '>=4'}
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
   balanced-match@1.0.2:
@@ -3548,6 +3552,8 @@ snapshots:
       when-exit: 2.1.5
 
   axe-core@4.14.0: {}
+
+  axe-core@4.14.1: {}
 
   balanced-match@1.0.2: {}
 
