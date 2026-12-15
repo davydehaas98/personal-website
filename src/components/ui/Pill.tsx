@@ -2,14 +2,11 @@ import React from 'react'
 
 import { ExternalLink } from './ExternalLink'
 
-// The border grows by moving its edges out instead of a scale transform, like Bubble.
 export const Pill = ({ href, children }: { href: string; children: React.ReactNode }): React.JSX.Element => (
   <ExternalLink
-    className="group relative inline-flex rounded-full py-3 pr-6 pl-3.5 font-semibold text-ink before:absolute before:inset-0 before:rounded-full before:border-2 before:border-line before:transition-[inset,border-color] before:duration-200 hover:before:-inset-[4%] hover:before:border-brand focus-visible:before:-inset-[4%] focus-visible:before:border-brand"
+    className="group inline-flex items-center gap-2.5 rounded-full border-2 border-line py-3 pr-6 pl-3.5 font-semibold text-ink transition-colors duration-200 hover:border-brand focus-visible:border-brand"
     href={href}
   >
-    <span className="inline-flex items-center gap-2.5 transition-[scale] duration-200 lifted:scale-108">
-      {children}
-    </span>
+    {children}
   </ExternalLink>
 )

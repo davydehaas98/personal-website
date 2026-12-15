@@ -12,8 +12,8 @@ const links = [
 
 export const Contact = (): React.JSX.Element => {
   return (
-    <Section id="contact" icon={<MailIcon />} title="Contact" lead="You can find me on GitHub and LinkedIn.">
-      <ul className="mt-6 flex flex-wrap gap-3 md:justify-center">
+    <Section narrow id="contact" icon={<MailIcon />} title="Contact" lead="You can find me on GitHub and LinkedIn.">
+      <ul className="mt-6 flex flex-wrap justify-center gap-3">
         {links.map(({ href, icon }) => (
           <li key={icon.title}>
             <Pill href={href}>

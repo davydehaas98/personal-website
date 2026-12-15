@@ -18,7 +18,7 @@ export const Experience = (): React.JSX.Element => {
   const now = month ? parseYearMonth(month) : undefined
 
   return (
-    <Section id="experience" icon={<BriefcaseIcon />} title="Experience">
+    <Section narrow id="experience" icon={<BriefcaseIcon />} title="Experience">
       <Timeline>
         {experience.work.map((job) => (
           <TimelineItem

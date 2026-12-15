@@ -24,9 +24,9 @@ export const Certifications = (): React.JSX.Element => (
   <>
     <SectionHeader level={3} icon={<AwardIcon />} title="Certifications" />
     {badgeGroups.map(({ issuer, items }) => (
-      <div key={issuer} className="mt-7 md:text-center">
+      <div key={issuer} className="mt-7 text-center">
         <h4 className="eyebrow">{issuer}</h4>
-        <ul className="mt-3.5 flex flex-wrap gap-x-5 gap-y-4 md:justify-center md:gap-x-8">
+        <ul className="mt-3.5 flex flex-wrap justify-center gap-x-5 gap-y-4 md:gap-x-8">
           {items.map((badge) => (
             <li key={badge.link}>
               <BadgeLink badge={badge} />
@@ -35,11 +35,11 @@ export const Certifications = (): React.JSX.Element => (
         </ul>
       </div>
     ))}
-    <p className="mt-8 md:text-center">
+    <p className="mt-8 text-center">
       <Pill href="https://www.credly.com/users/davy-de-haas">
         <BrandIcon icon={siCredly} fill={`#${siCredly.hex}`} className="w-7.5" />
         All badges on Credly
-        <ArrowUpRightIcon className="w-3.5 text-muted lifted:text-brand" />
+        <ArrowUpRightIcon className="w-3.5 text-muted transition lifted:-translate-y-0.5 lifted:translate-x-0.5 lifted:text-brand" />
       </Pill>
     </p>
   </>

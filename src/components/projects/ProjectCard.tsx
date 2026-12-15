@@ -30,7 +30,7 @@ export const ProjectCard = ({ project }: { project: Project }): React.JSX.Elemen
       <Bubble className="absolute -top-8 left-1/2 size-16 -translate-x-1/2">
         <Logo name={project.logos[0]} className="w-7.5" />
       </Bubble>
-      <ArrowUpRightIcon className="absolute top-3.5 right-3.5 w-4 text-muted lifted:text-brand" />
+      <ArrowUpRightIcon className="absolute top-3.5 right-3.5 w-4 text-muted transition lifted:-translate-y-0.5 lifted:translate-x-0.5 lifted:text-brand" />
       <h3 className="mb-1.5 text-lg">
         <ExternalLink
           className="after:absolute after:inset-0 after:rounded-[18px] focus-visible:outline-none"

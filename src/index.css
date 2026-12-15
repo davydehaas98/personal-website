@@ -20,6 +20,57 @@
   }
 }
 
+/* Stays a solid line without scroll-driven animations. */
+@utility scroll-progress {
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 1rem;
+    pointer-events: none;
+    background: linear-gradient(var(--color-page), transparent);
+  }
+
+  border-bottom-color: var(--color-accent);
+
+  @supports (animation-timeline: scroll()) {
+    border-bottom-color: var(--color-line);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: var(--color-accent);
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@utility timeline-dot {
+  &::before {
+    background-color: var(--color-accent);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1.125rem;
+    left: 1.4375rem;
+    width: 2px;
+    height: calc(100% - 0.75rem);
+    background-color: var(--color-accent);
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+}
+
 /* The small uppercase label above a list. */
 @utility eyebrow {
   color: var(--color-muted);
@@ -130,8 +181,15 @@
     *,
     *::before,
     *::after {
+      animation: none !important;
       transition: none !important;
     }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    scale: 0 1;
   }
 }
 
