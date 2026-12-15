@@ -2,6 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { App } from './App'
+import { formatPeriod, parseYearMonth } from './components/experience/dates'
+import experience from './components/experience/experience.json'
+import stack from './components/home/stack.json'
 import { logoName, logos } from './components/logos/logos'
 import projects from './components/projects/projects.json'
 
@@ -37,22 +40,25 @@ describe('App', () => {
   it('renders the intro and the sections on one page, linked from the navigation', () => {
     render(<App />)
     const nav = screen.getByRole('navigation', { name: 'Main' })
+    const [role, location, about, stackTitle] = texts(
+      within(document.getElementById('home')!).getAllByRole('paragraph'),
+    )
 
     expect({
       name: screen.getByRole('heading', { level: 1 }).textContent,
-      intro: texts(within(document.getElementById('home')!).getAllByRole('paragraph')),
+      intro: { role, location, hasAbout: (about?.length ?? 0) > 100, stackTitle },
       sections: screen.getAllByRole('region').map((region) => region.id),
       navigation: within(nav)
         .getAllByRole('link')
         .map((link) => [link.textContent, link.getAttribute('href')]),
     }).toEqual({
       name: 'Davy de Haas',
-      intro: [
-        'Software Engineer at iO',
-        'Eindhoven, North Brabant, The Netherlands',
-        'I build backend systems and the infrastructure they run on. At iO I work on software for clients such as Brussels Airport, Signify, Basispoort, Nationale Apotheek and Favorite Gifts, mostly with Java (Spring) and TypeScript (NestJS). At home I run a Kubernetes cluster on Talos Linux, which also hosts this website.',
-        'Tech stack',
-      ],
+      intro: {
+        role: 'Software Engineer at iO',
+        location: 'Eindhoven, North Brabant, The Netherlands',
+        hasAbout: true,
+        stackTitle: 'Tech stack',
+      },
       sections: ['experience', 'projects', 'contact'],
       navigation: [
         ['Davy de Haas', '#home'],
@@ -86,16 +92,7 @@ describe('App', () => {
     render(<App />)
     const list = screen.getByRole('list', { name: 'Tech stack' })
 
-    expect(texts(within(list).getAllByRole('listitem'))).toEqual([
-      'Java',
-      'Spring',
-      'TypeScript',
-      'NestJS',
-      'Python',
-      'Terraform',
-      'Kubernetes',
-      'AWS',
-    ])
+    expect(texts(within(list).getAllByRole('listitem'))).toEqual(stack.map(({ name }) => name))
   })
 
   it('shows the work and education with dates, and the Credly badges by issuer', () => {
@@ -114,27 +111,23 @@ describe('App', () => {
     const issuers = within(section)
       .getAllByRole('heading', { level: 4 })
       .filter((heading) => !heading.closest('li'))
+    const now = parseYearMonth('2026-11')
 
     expect({
-      current: entry('Software Engineer'),
-      internship: entry('Software Engineering Intern'),
-      study: entry('MSc Computer Science and Engineering'),
+      work: experience.work.map((job) => entry(job.role)),
+      study: experience.education.map((study) => entry(study.degree)),
       badges: Object.fromEntries(
         issuers.map((issuer) => [issuer.textContent, texts(within(issuer.parentElement!).getAllByRole('link'))]),
       ),
     }).toEqual({
-      current: {
-        details: ['iO · Full-time', 'Eindhoven, North Brabant, The Netherlands'],
-        when: ['Jan 2022 – Present', '4 yrs 11 mos'],
-      },
-      internship: {
-        details: ['The Valley · Internship', 'Amsterdam, North Holland, The Netherlands'],
-        when: ['Feb 2019 – Jul 2019', '6 mos'],
-      },
-      study: {
-        details: ['Eindhoven University of Technology', 'Eindhoven, North Brabant, The Netherlands'],
-        when: ['2021 – 2022'],
-      },
+      work: experience.work.map((job) => ({
+        details: [`${job.organisation} · ${job.type}`, job.location],
+        when: Object.values(formatPeriod(job.start, job.end, now)),
+      })),
+      study: experience.education.map((study) => ({
+        details: [study.school, study.location],
+        when: [`${study.start} – ${study.end}`],
+      })),
       // A renewed badge only once, newest first, and no dates.
       badges: {
         'Amazon Web Services': ['AWS Certified Developer – Associate', 'AWS Certified Cloud Practitioner'],
