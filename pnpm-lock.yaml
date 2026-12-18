@@ -192,8 +192,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       simple-icons:
-        specifier: 16.37.0
-        version: 16.37.0
+        specifier: 16.40.0
+        version: 16.40.0
     devDependencies:
       '@playwright/test':
         specifier: 1.66.0
@@ -1507,8 +1507,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  simple-icons@16.37.0:
-    resolution: {integrity: sha512-8mCJIhpMYOL9g13GW59EiL3sVXJnTEKGCTZFaekl9UQ3Qo0SwVjnLaJ82QiaH8BKBdouEDzrHMXIWh8cBIy48A==}
+  simple-icons@16.40.0:
+    resolution: {integrity: sha512-mR75mzXiX1woDbERaCYfDOn9/AuneWb0c4N+fLjqi5foLEz7HT4nYJfXZD1p8qwbFRVYvMAGHkc7ME4TnDCQyA==}
     engines: {node: '>=0.12.18'}
 
   source-map-js@1.2.2:
@@ -2487,7 +2487,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  simple-icons@16.37.0: {}
+  simple-icons@16.40.0: {}
 
   source-map-js@1.2.2: {}
 
