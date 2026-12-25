@@ -22,7 +22,7 @@
     "lint": "oxlint --type-aware --deny-warnings",
     "lint:fix": "oxlint --type-aware --fix",
     "format": "oxfmt",
-    "lighthouse": "pnpm dlx @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json",
+    "lighthouse": "pnpm dlx @lhci/cli@0.18.0 autorun --config=.github/lighthouserc.json",
     "prepare": "husky"
   },
   "dependencies": {
